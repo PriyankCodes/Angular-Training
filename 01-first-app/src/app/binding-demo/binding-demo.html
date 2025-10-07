@@ -1,0 +1,50 @@
+<p>binding-demo works!</p>
+<h3>Welcome {{ name }}!</h3>
+
+<hr>
+<h3>Counter: {{ counter }}</h3>
+<button (click)="increment()">Increment</button>
+<button (click)="decrement()">Decrement</button>
+
+<hr>
+
+<!-- Property Binding -->
+<h3>Property Binding</h3>
+<button [disabled]="active">Some Button</button>
+<button (click)="toggle()">Toggle</button>
+
+<hr>
+
+<img [src]="imageUrl" alt="Image of Angular Logo">
+
+<a [href]="imageUrl" target="_blank">Open Image in New Tab</a>
+
+<hr>
+
+<h2>Class Binding</h2>
+
+<h3 [class.active]="isActive">The color is Green when class is active</h3>
+<button (click)="isActive = !isActive">Toggle</button>
+
+<h3 [class.error]="isValid">The color is Red when class is invalid</h3>
+<button (click)="isValid = !isValid">Toggle Validity</button>
+
+<hr> 
+<!-- Two way Binding -->
+ <label for="userName">Enter User Name </label>
+ <input type="text" placeholder="Enter your name" [(ngModel)]="userName">
+
+ <h2>Your Name is: {{ userName }}</h2>
+ <h2>Length: {{ userName.length }}</h2>
+
+ <hr>
+ <!-- Style Binding -->
+<p [style.color]="isValid ? 'green' : 'red'" [style.fontSize.px]="fontSize">
+  This text is styled based on validity and font size.
+</p>
+
+<button (click)="fontSize = Math.min(30,fontSize + 2)">A+</button>
+<button (click)="fontSize = Math.max(10,fontSize - 2)">A-</button>
+ <hr>
+<div [ngStyle]="{'background': bg, 'font-size.px': fontSize, 'border': '1px solid black'}">
+    Box With Style Binding</div>
