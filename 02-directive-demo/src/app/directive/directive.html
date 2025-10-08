@@ -1,0 +1,94 @@
+<h3>Angular Directive Demo</h3>
+<br>
+<div class="container">
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Name</th>
+                <th scope="col">Category</th>
+                <th scope="col">Price</th>
+                <th scope="col">Stock</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (product of products; let i = $index; track product.id) {
+            <tr [ngClass]="{ 
+                'table-warning': product.stock > 0 && product.stock <= 5, 
+                'table-danger': product.stock === 0 
+            }">
+                <td>{{ i + 1 }}</td>
+                <td>{{ product.name }}</td>
+                <td>{{ product.category }}</td>
+                <td>{{ product.price | currency: 'INR' }}</td>
+                <td>
+                    @if (product.stock > 0) {
+                    <span>{{ product.stock }}</span>
+                    } @else {
+                    <em class="text-danger">Out of Stock</em>
+                    }
+                </td>
+                <td><span>{{ product.stock * product.price | currency: 'INR' }}</span></td>
+            </tr>
+
+            }
+            <tr>
+                <td colspan="6" class="text-end fw-bold">Grand Total: {{ grandTotal | currency:'INR' }}
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <hr>
+
+    <h2>Student Data</h2>
+    <table class="table table-striped table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Grade</th>
+                <th>Email</th>
+                <th>Attendance</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (student of students; let i = $index; track student.id) {
+            <tr [ngClass]="{
+                    'table-danger': student.grade === 'C',
+                    'table-warning': student.grade === 'B',
+                    'table-success': student.grade === 'A'
+                }">
+                <td>{{ i + 1 }}</td>
+                <td>{{ student.name }}</td>
+                <td>
+                    <!-- [ngSwitch]="student.grade"
+                >
+                    <span *ngSwitchCase="'A'">A (Distinction)</span>
+                    <span *ngSwitchCase="'B'">B (First Class)</span>
+                    <span *ngSwitchCase="'C'">C (Needs Improvement)</span>
+                    <span *ngSwitchDefault>{{ student.grade }}</span> -->
+                    @switch (student.grade) {
+                    @case ('A') {
+                    <span>A (Distinction)</span>
+                    }
+                    @case ('B') {
+                    <span>B (First Class)</span>
+                    }
+                    @case ('C') {
+                    <span>C (Needs Improvement)</span>
+                    }
+                    @default {
+                    <span>{{ student.grade }}</span>
+                    }
+                    }
+                </td>
+                <td>{{ student.email }}</td>
+                <td>{{ student.attendance }}%</td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>
