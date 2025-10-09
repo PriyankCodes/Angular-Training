@@ -1,0 +1,77 @@
+<div class="container">
+  <h2>Built in Angular Pipes</h2>
+  <hr>
+
+  <!-- Text Pipes -->
+  <p>Original Text : {{ name }}</p>
+  <p>Uppercase Text : {{ name | uppercase }}</p>
+  <p>Lowercase Text : {{ name | lowercase }}</p>
+  <p>Titlecase Text : {{ name | titlecase }}</p>
+
+
+  <hr>
+  <!-- Number Pipes -->
+  <P>Original Number : {{ val }}</P>
+  <p>Number With Pipe : {{ val | number }}</p>
+  <p>Decimal : {{ val | number:'1.2-2' }}</p>
+
+  <hr>
+  <!-- Percentage Pipe -->
+  <p>Original Score : {{ score }}</p>
+  <p>Percentage : {{ score | percent }}</p>
+  <p>Percentage : {{ score | percent :'2.2-2' }}</p>
+
+  <hr>
+  <!-- Currency Pipe -->
+  <p>Original Price : {{ price }}</p>
+  <p>Currency : {{ price | currency:'INR' }}</p>
+  <p>Currency : {{ price | currency:'USD' }}</p>
+  <p>Currency : {{ price | currency:'GBP':'symbol':'5.2-2' }}</p>
+
+  <hr>
+  <!-- Date Pipe -->
+  <p>Original Date : {{ today }}</p>
+  <p>Short Date : {{ today | date:'short' }}</p>
+  <p>Medium Date : {{ today | date:'medium' }}</p>
+  <p>Long Date : {{ today | date:'long' }}</p>
+  <p>Custom Date : {{ today | date:'yyyy-MM-dd HH:mm:ss' }}</p>
+  <p>Timezone : {{ today | date:'Z' }}</p>
+
+  <hr>
+  <!-- Slice Pipe -->
+  <p>Original Data : {{ names }}</p>
+  <p>Slice (1-3) : {{ names | slice:3 }}</p>
+  <p>Slice (2-4) : {{ names | slice:2:4 }}</p>
+
+  <hr>
+  <!-- Json Pipe -->
+  <p>Original User Data : {{ user }}</p>
+  <p>Json User Data : {{ user | json }}</p>
+
+  <hr>
+  <!-- i18n select Pipe -->
+  <p>Original Gender : {{ gender }}</p>
+  <p>Gender : {{gender}} -> {{ gender | i18nSelect:genderMap }}</p>
+
+  <hr>
+  <!-- i18n plural pipe -->
+  <p>Messages : {{ messages }}</p>
+  <p>Messages : {{ messages | i18nPlural:messageMap }}</p>
+
+
+  <hr>
+  <!-- Custom Pipe -->
+  <p>Original Meters : {{ meters }} meters</p>
+  <p>Meters to Kilometers : {{ meters | meterToKm }}</p>
+
+  <hr>
+ <!-- Paragraph -->
+<p appHoverColor="red">Hover over this text to see red color.</p>
+
+<!-- Button -->
+<button class="btn btn-danger" appHoverColor>Hover over me</button>
+
+<!-- Heading -->
+<h2 appHoverColor="blue">Hover on this heading</h2>
+
+</div>
