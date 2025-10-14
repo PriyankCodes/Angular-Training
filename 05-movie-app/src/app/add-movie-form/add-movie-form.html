@@ -1,0 +1,28 @@
+<div class="card shadow-sm">
+  <div class="card-header bg-primary text-white">Add Movie</div>
+  <div class="card-body">
+    <form (ngSubmit)="addMovie()" #movieForm="ngForm">
+      <div class="mb-3">
+        <label class="form-label">Movie Name</label>
+        <input type="text" class="form-control" [(ngModel)]="name" name="name" placeholder="Enter Movie Name">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Year of Release</label>
+        <input type="number" class="form-control" [(ngModel)]="yearOfRelease" name="yearOfRelease" placeholder="Enter Year of Release">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Actors (comma-separated)</label>
+        <input type="text" class="form-control" [(ngModel)]="actors" name="actors" placeholder="Enter Actors">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Poster Image URL</label>
+        <input type="text" class="form-control" [(ngModel)]="movieImgUrl" name="movieImgUrl" placeholder="Enter Poster Image URL">
+      </div>
+
+      <button type="submit" class="btn btn-success w-100">Add Movie</button>
+    </form>
+  </div>
+</div>
