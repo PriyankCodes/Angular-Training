@@ -1,0 +1,8 @@
+<div class="container mt-4">
+  <app-todo-input (addEmitter)="onAddTodo($event)"></app-todo-input>
+  <app-todo-list 
+    [todos]="todos" 
+    (toggleEmitter)="onToggleTodo($event)" 
+    (deleteEmitter)="onDeleteTodo($event)">
+  </app-todo-list>
+</div>

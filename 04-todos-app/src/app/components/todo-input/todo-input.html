@@ -1,0 +1,17 @@
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <h5 class="card-title">Add Todo</h5>
+        <form (ngSubmit)="onAdd(f)" #f="ngForm" class="row g-2 align-items-center">
+
+            <div class="col-sm-9">
+                <input type="text" class="form-control" name="title" [(ngModel)]="title" placeholder="Enter todo"
+                    required>
+            </div>
+
+            <div class="col-sm-3 d-grid">
+                <button type="submit" class="btn btn-primary">Add Todo</button>
+            </div>
+
+        </form>
+    </div>
+</div>
