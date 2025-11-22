@@ -1,0 +1,14 @@
+<div class="todo-input-container">
+  <form (ngSubmit)="onSubmit()" class="todo-form">
+    <input 
+      type="text" 
+      [(ngModel)]="todoTitle" 
+      placeholder="Add a new todo..." 
+      class="todo-input"
+      name="todoTitle"
+    >
+    <button type="submit" class="add-btn" [disabled]="!todoTitle.trim()">
+      Add Todo
+    </button>
+  </form>
+</div>

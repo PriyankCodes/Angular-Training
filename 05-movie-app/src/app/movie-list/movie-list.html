@@ -2,10 +2,10 @@
   <div class="row row-cols-1 row-cols-md-2 g-4">
     <div class="col" *ngFor="let movie of movies">
       <div class="card h-100 shadow-sm border-0">
-        <img [src]="movie.movieImgUrl" class="card-img-top" alt="{{ movie.name }}">
+        <img [src]="movie.movieImgUrl" class="card-img-top" alt="{{ movie.title }}">
         <div class="card-body">
-          <h5 class="card-title text-primary">{{ movie.name }}</h5>
-          <p class="card-text mb-1"><strong>Year:</strong> {{ movie.yearOfRelease }}</p>
+          <h5 class="card-title text-primary">{{ movie.title }}</h5>
+          <p class="card-text mb-1"><strong>Year:</strong> {{ movie.year }}</p>
           <p class="card-text"><strong>Actors:</strong> {{ movie.actors.join(', ') }}</p>
         </div>
         <div class="card-footer bg-white border-0 d-flex justify-content-between">

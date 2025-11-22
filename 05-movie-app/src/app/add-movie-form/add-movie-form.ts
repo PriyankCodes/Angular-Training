@@ -13,21 +13,21 @@ import { CommonModule } from '@angular/common';
 export class AddMovieFormComponent {
   @Output() movieAdded = new EventEmitter<Movie>();
 
-  name = '';
-  yearOfRelease!: number;
+  title = '';
+  year!: number;
   actors = '';
   movieImgUrl = '';
 
   addMovie() {
-    if (!this.name || !this.yearOfRelease || !this.actors || !this.movieImgUrl) {
+    if (!this.title || !this.year || !this.actors || !this.movieImgUrl) {
       alert('Please fill all fields!');
       return;
     }
 
     const newMovie: Movie = {
-      id: Date.now(),
-      name: this.name,
-      yearOfRelease: this.yearOfRelease,
+      id: 0,
+      title: this.title,
+      year: this.year,
       actors: this.actors.split(',').map(a => a.trim()),
       movieImgUrl: this.movieImgUrl
     };
@@ -35,8 +35,8 @@ export class AddMovieFormComponent {
     this.movieAdded.emit(newMovie);
 
     // Reset form
-    this.name = '';
-    this.yearOfRelease = 0;
+    this.title = '';
+    this.year = 0;
     this.actors = '';
     this.movieImgUrl = '';
   }

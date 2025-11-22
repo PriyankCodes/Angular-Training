@@ -1,0 +1,10 @@
+<div class="container">
+  <h1>Todo App</h1>
+  <todo-input (addTodo)="onAddTodo($event)"></todo-input>
+  <todo-list 
+    [todos]="todos()" 
+    (toggleTodo)="onToggleTodo($event)" 
+    (deleteTodo)="onRemoveTodo($event)">
+  </todo-list>
+</div>
+

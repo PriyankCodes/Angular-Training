@@ -1,7 +1,7 @@
 export interface Movie {
   id: number;
-  name: string;
-  yearOfRelease: number;
+  title: string;
+  year: number;
   actors: string[];
   movieImgUrl: string;
 }
